@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GastroTisk – Tisk a grafika pro hospody, bistra a kavárny</title>
+    <meta name="description" content="Přehledné jídelní a nápojové lístky, dárkové poukazy a plakáty na akce pro menší gastro provozy. Bez starostí a připraveno k tisku.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#1B263B',
+                            light: '#2A3954',
+                            dark: '#111826',
+                        },
+                        orange: {
+                            brand: '#E65F2B',
+                            hover: '#CC4E1E',
+                        },
+                        gold: {
+                            brand: '#F5A623',
+                        },
+                        cream: {
+                            DEFAULT: '#F8F7F4',
+                            card: '#FDFCFA',
+                        }
+                    },
+                    boxShadow: {
+                        'paper': '0 10px 30px -5px rgba(27, 38, 59, 0.08), 0 4px 12px -2px rgba(27, 38, 59, 0.04)',
+                        'paper-hover': '0 20px 40px -8px rgba(27, 38, 59, 0.14), 0 8px 16px -4px rgba(27, 38, 59, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Jemný vzor papíru pro autentický náhled tiskovin */
+        .paper-texture {
+            background-color: #FFFFFF;
+            background-image: radial-gradient(#1B263B08 0.75px, transparent 0.75px);
+            background-size: 16px 16px;
+        }
+    </style>
+</head>
+<body class="bg-cream text-navy font-sans antialiased selection:bg-orange-brand/20 selection:text-navy">
+
+    <!-- ======================== HORNÍ LIŠTA (HEADER) ======================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Vektorové logo GastroTisk -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+                        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <!-- Servírovací poklop -->
+                            <path d="M32 10C19.8497 10 10 19.402 10 31H54C54 19.402 44.1503 10 32 10Z" fill="#1B263B"/>
+                            <path d="M17 26C18.5 19.5 23.5 15.5 29.5 14.5" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="32" cy="7.5" r="3" fill="#1B263B"/>
+                            <!-- Podnos -->
+                            <path d="M6 34.5H58C58 36.5 56 38 53 38H11C8 38 6 36.5 6 34.5Z" fill="#1B263B"/>
+                            <!-- Potištěné lístky -->
+                            <path d="M22 41L46 37L55 48L31 53L22 41Z" fill="#F5A623" stroke="#1B263B" stroke-width="2.2" stroke-linejoin="round"/>
+                            <path d="M19 45L43 41L52 52L28 57L19 45Z" fill="#FFFFFF" stroke="#1B263B" stroke-width="2.2" stroke-linejoin="round"/>
+                            <!-- Minimalistický příbor na lístku -->
+                            <path d="M28 49.5L40 47" stroke="#E65F2B" stroke-width="2.4" stroke-linecap="round"/>
+                            <path d="M39 45L42 46.6L39.8 49" stroke="#E65F2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-2xl tracking-tight leading-none text-navy">
+                            Gastro<span class="text-orange-brand">Tisk</span>
+                        </span>
+                        <span class="text-[10px] font-semibold tracking-[0.18em] uppercase text-slate-500 mt-1">
+                            Tisk & grafika pro gastro
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigace -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-navy/80">
+                    <a href="#proc-gastrotisk" class="hover:text-orange-brand transition-colors">Výhody</a>
+                    <a href="#ukazky" class="hover:text-orange-brand transition-colors">Ukázky prací</a>
+                    <a href="#balicky" class="hover:text-orange-brand transition-colors">Balíčky a ceny</a>
+                    <a href="#jak-to-funguje" class="hover:text-orange-brand transition-colors">Jak to funguje</a>
+                </nav>
+
+                <!-- CTA Tlačítko & Mobilní menu toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#kontakt" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-orange-brand hover:bg-orange-hover shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+                        Nezávazná poptávka
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Otevřít menu" class="md:hidden p-2.5 rounded-xl text-navy hover:bg-slate-100 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobilní rozbalovací menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-2">
+            <a href="#proc-gastrotisk" class="block px-3 py-2.5 rounded-lg text-base font-medium text-navy hover:bg-cream">Výhody</a>
+            <a href="#ukazky" class="block px-3 py-2.5 rounded-lg text-base font-medium text-navy hover:bg-cream">Ukázky prací</a>
+            <a href="#balicky" class="block px-3 py-2.5 rounded-lg text-base font-medium text-navy hover:bg-cream">Balíčky a ceny</a>
+            <a href="#jak-to-funguje" class="block px-3 py-2.5 rounded-lg text-base font-medium text-navy hover:bg-cream">Jak to funguje</a>
+            <div class="pt-2">
+                <a href="#kontakt" class="block w-full text-center px-5 py-3 rounded-xl text-base font-semibold text-white bg-orange-brand hover:bg-orange-hover">
+                    Nezávazná poptávka
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================== ÚVODNÍ SEKCE (HERO) ======================== -->
+    <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Levý sloupec: Texty a tlačítka -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/90 shadow-xs text-xs font-semibold text-navy">
+                        <span class="w-2 h-2 rounded-full bg-orange-brand"></span>
+                        Pro hospody, bistra, kavárny i menší restaurace
+                    </div>
+                    
+                    <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-navy leading-[1.15] tracking-tight">
+                        Přehledná menu, poukazy a promo pro gastro provozy. <span class="text-orange-brand">Bez starostí a připraveno k tisku.</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+                        Pošlete mi surový text, fotku starého lístku nebo změny v cenách. Já připravím čistý, moderní a snadno tisknutelný výstup – pro tiskárnu přímo v provozu i na sociální sítě.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <a href="#kontakt" class="inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-semibold text-white bg-orange-brand hover:bg-orange-hover shadow-md transition-all duration-200 hover:-translate-y-0.5">
+                            Domluvit návrh na míru
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <a href="#ukazky" class="inline-flex items-center justify-center px-7 py-4 rounded-xl text-base font-semibold text-navy bg-white hover:bg-slate-50 border border-slate-200 shadow-xs transition-all duration-200">
+                            Podívat se na ukázky
+                        </a>
+                    </div>
+
+                    <!-- Rychlé body důvěry -->
+                    <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-500 font-medium">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-orange-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            Tiskové PDF + formát na sítě
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-orange-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            Šetří toner při dotisku
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-orange-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            Dodání do 24–48 hodin
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Pravý sloupec: Vizuální ukázka lístku na stole -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Dekorativní podkladová karta -->
+                        <div class="absolute -inset-3 bg-gradient-to-tr from-navy/10 via-gold-brand/15 to-orange-brand/15 rounded-3xl transform rotate-2"></div>
+                        
+                        <!-- Simulovaný čistý A4 lístek -->
+                        <div class="relative paper-texture rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-paper">
+                            <div class="border border-navy/20 rounded-xl p-5 sm:p-6">
+                                <div class="text-center border-b border-slate-200 pb-4 mb-4">
+                                    <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-orange-brand">Ukázka sazby A4</span>
+                                    <h2 class="font-heading font-extrabold text-xl text-navy tracking-wide mt-0.5">HOSPODA U LÍPY</h2>
+                                    <p class="text-xs font-semibold tracking-widest text-slate-500 uppercase mt-1">Nápojový lístek</p>
+                                </div>
+
+                                <div class="space-y-4 text-xs">
+                                    <div>
+                                        <h3 class="font-heading font-bold text-orange-brand uppercase tracking-wider text-[11px] mb-1.5">Čepované pivo</h3>
+                                        <div class="space-y-1.5 text-navy">
+                                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-200 pb-1">
+                                                <span>Světlý ležák 11° <span class="text-slate-400">(0,5 l / 0,3 l)</span></span>
+                                                <span class="font-bold">48 / 34 Kč</span>
+                                            </div>
+                                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-200 pb-1">
+                                                <span>Světlý ležák 12° <span class="text-slate-400">(0,5 l / 0,3 l)</span></span>
+                                                <span class="font-bold">54 / 38 Kč</span>
+                                            </div>
+                                            <div class="flex justify-between items-baseline">
+                                                <span>Polotmavý speciál 13° <span class="text-slate-400">(0,5 l / 0,3 l)</span></span>
+                                                <span class="font-bold">58 / 40 Kč</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <h3 class="font-heading font-bold text-orange-brand uppercase tracking-wider text-[11px] mb-1.5">Nealko & Limonády</h3>
+                                        <div class="space-y-1.5 text-navy">
+                                            <div class="flex justify-between items-baseline border-b border-dotted border-slate-200 pb-1">
+                                                <span>Domácí limonáda dle nabídky <span class="text-slate-400">(0,5 l)</span></span>
+                                                <span class="font-bold">65 Kč</span>
+                                            </div>
+                                            <div class="flex justify-between items-baseline">
+                                                <span>Kofola čepovaná <span class="text-slate-400">(0,5 l / 0,3 l)</span></span>
+                                                <span class="font-bold">45 / 30 Kč</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-5 pt-3 border-t border-slate-200 flex items-center justify-between text-[10px] text-slate-400">
+                                    <span>Ceny vč. DPH • Alergeny u obsluhy</span>
+                                    <span class="font-semibold text-navy">GastroTisk</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== PROČ GASTROTISK (3 PŘÍNOSY) ======================== -->
+    <section id="proc-gastrotisk" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-orange-brand">Praktický přístup</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy mt-2">
+                    Navrženo pro reálný provoz, ne jen na hezký náhled
+                </h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Vím, jak to v hospodě a bistru chodí. Ceny se mění, víkendové menu spěchá a nikdo nechce večer bojovat s formátováním ve Wordu.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Karta 1 -->
+                <div class="bg-cream rounded-2xl p-7 sm:p-8 border border-slate-200/80 transition-all duration-200 hover:shadow-paper">
+                    <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-gold-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-navy mb-3">Úspora času a večerů</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Nemusíte trávit čas přepisováním tabulek nebo složitým zarovnáváním. Pošlete fotku starého lístku nebo text do zprávy a dostanete hotový výstup.
+                    </p>
+                </div>
+
+                <!-- Karta 2 -->
+                <div class="bg-cream rounded-2xl p-7 sm:p-8 border border-slate-200/80 transition-all duration-200 hover:shadow-paper">
+                    <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-orange-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-navy mb-3">Chytrý tisk na bílém podkladu</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Čistá typografie a promyšlené rozložení dobře vypadají na stole a zároveň výrazně šetří barvu i toner při běžném dotisku přímo v podniku.
+                    </p>
+                </div>
+
+                <!-- Karta 3 -->
+                <div class="bg-cream rounded-2xl p-7 sm:p-8 border border-slate-200/80 transition-all duration-200 hover:shadow-paper">
+                    <div class="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6 text-gold-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="font-heading font-bold text-xl text-navy mb-3">Jasná orientace pro hosty</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        Přehledné ceny, objemy, procenta alkoholu i alergeny bez zbytečného vizuálního chaosu. Host se v nabídce ihned zorientuje a snadněji objedná.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== UKÁZKY PRACÍ (PORTFOLIO) ======================== -->
+    <section id="ukazky" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-orange-brand">Portfolio ukázek</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy mt-2">
+                    Ukázky tiskovin a promo materiálů
+                </h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Všechny podklady připravuji tak, aby fungovaly v reálném provozu – od běžného dotisku na A4 až po sdílení na Facebooku a Instagramu. Kliknutím na ukázku ji zvětšíte.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- UKÁZKA 1: NÁPOJOVÝ LÍSTEK -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-paper hover:shadow-paper-hover transition-all duration-300 flex flex-col">
+                    <div onclick="openPreview('listek')" class="cursor-pointer bg-slate-100/80 p-6 flex items-center justify-center min-h-[280px] group relative">
+                        <div class="w-full max-w-[210px] bg-white rounded-lg p-4 border border-slate-200 shadow-sm transition-transform duration-300 group-hover:scale-105">
+                            <div class="border border-navy/20 p-3 rounded">
+                                <div class="text-center border-b border-slate-200 pb-2 mb-2">
+                                    <div class="text-[8px] font-bold text-slate-400">HOSPODA U LÍPY</div>
+                                    <div class="font-heading font-extrabold text-xs text-navy">NÁPOJOVÝ LÍSTEK</div>
+                                </div>
+                                <div class="space-y-1.5 text-[7px] text-navy">
+                                    <div class="font-bold text-orange-brand">ČEPOVANÉ PIVO</div>
+                                    <div class="flex justify-between"><span>Světlý ležák 11°</span><span class="font-bold">48 / 34 Kč</span></div>
+                                    <div class="flex justify-between"><span>Světlý ležák 12°</span><span class="font-bold">54 / 38 Kč</span></div>
+                                    <div class="font-bold text-orange-brand pt-1">DESTILÁTY (0,04 l)</div>
+                                    <div class="flex justify-between"><span>Slivovice 45 %</span><span class="font-bold">65 Kč</span></div>
+                                    <div class="flex justify-between"><span>Becherovka 38 %</span><span class="font-bold">55 Kč</span></div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 right-3 bg-navy/90 text-white text-[11px] font-medium px-2.5 py-1 rounded-lg opacity-90 group-hover:opacity-100 flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+                            Zvětšit detail
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-orange-brand">Formát A4 / A5</span>
+                                <span class="text-xs font-medium text-slate-400">Hospoda U Lípy</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-navy mb-2">1. Nápojový lístek</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Přehledné rozdělení čepovaných piv, nealka, destilátů s procenty alkoholu i teplých nápojů. Čistá sazba a snadná aktualizace při změně ceníku.
+                            </p>
+                        </div>
+                        <button onclick="openPreview('listek')" class="mt-5 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-navy bg-cream hover:bg-slate-200/70 transition-colors">
+                            Prohlédnout celý lístek
+                        </button>
+                    </div>
+                </div>
+
+                <!-- UKÁZKA 2: DÁRKOVÝ POUKAZ -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-paper hover:shadow-paper-hover transition-all duration-300 flex flex-col">
+                    <div onclick="openPreview('poukaz')" class="cursor-pointer bg-slate-100/80 p-6 flex items-center justify-center min-h-[280px] group relative">
+                        <div class="w-full max-w-[260px] bg-cream-card rounded-lg p-3.5 border border-slate-300 shadow-sm transition-transform duration-300 group-hover:scale-105">
+                            <div class="border-2 border-double border-navy/30 p-3 rounded flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full border border-navy flex flex-col items-center justify-center flex-shrink-0 text-center p-1">
+                                    <span class="text-[5px] font-bold uppercase leading-tight text-navy">Restaurace Na Rohu</span>
+                                    <span class="text-[9px] my-0.5">🍽️</span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-heading font-extrabold text-[11px] text-navy leading-tight">DÁRKOVÝ POUKAZ</div>
+                                    <div class="font-heading font-bold text-[10px] text-orange-brand mt-0.5">V HODNOTĚ 1 000 KČ</div>
+                                    <div class="text-[6px] text-slate-500 mt-1 leading-snug">Užijte si příjemné posezení a poctivé jídlo.</div>
+                                    <div class="text-[6px] text-navy mt-1.5 pt-1 border-t border-slate-200">Číslo: _____ Platnost: _____</div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 right-3 bg-navy/90 text-white text-[11px] font-medium px-2.5 py-1 rounded-lg opacity-90 group-hover:opacity-100 flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+                            Zvětšit detail
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-orange-brand">Formát DL (210 × 99 mm)</span>
+                                <span class="text-xs font-medium text-slate-400">Restaurace Na Rohu</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-navy mb-2">2. Dárkový poukaz</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Reprezentativní poukaz pro prodej na baru i do obálky. Obsahuje připravené čisté linky pro ruční dopsání čísla poukazu a data platnosti.
+                            </p>
+                        </div>
+                        <button onclick="openPreview('poukaz')" class="mt-5 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-navy bg-cream hover:bg-slate-200/70 transition-colors">
+                            Prohlédnout celý poukaz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- UKÁZKA 3: PLAKÁT NA VÍKENDOVOU AKCI -->
+                <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-paper hover:shadow-paper-hover transition-all duration-300 flex flex-col">
+                    <div onclick="openPreview('plakat')" class="cursor-pointer bg-slate-100/80 p-6 flex items-center justify-center min-h-[280px] group relative">
+                        <div class="w-full max-w-[210px] bg-white rounded-lg p-3.5 border border-slate-200 shadow-sm transition-transform duration-300 group-hover:scale-105">
+                            <div class="text-center">
+                                <div class="text-[6px] font-bold uppercase tracking-widest text-slate-500 border border-slate-300 inline-block px-2 py-0.5 rounded">Bistro & Hospoda Pod Věží</div>
+                                <div class="font-heading font-extrabold text-sm text-navy leading-none mt-1.5">VÍKENDOVÉ BURGER SPECIÁLY</div>
+                                <div class="bg-orange-brand text-white text-[7px] font-bold py-0.5 px-2 rounded mt-1.5">PÁTEK 20. – NEDĚLE 22. BŘEZNA</div>
+                            </div>
+                            <div class="mt-2.5 space-y-1 text-[6.5px] text-navy border-t border-slate-100 pt-2">
+                                <div class="flex justify-between font-bold"><span>• KLASIK CHEDDAR</span><span>245 Kč</span></div>
+                                <div class="flex justify-between font-bold"><span>• JALAPEÑO & SLANINA</span><span>255 Kč</span></div>
+                                <div class="flex justify-between font-bold"><span>• HERMELÍN NA GRILU</span><span>225 Kč</span></div>
+                            </div>
+                            <div class="mt-2 pt-1.5 border-t border-slate-200 text-center text-[6px] font-semibold text-navy">
+                                Rezervace: +420 777 000 000
+                            </div>
+                        </div>
+                        <span class="absolute bottom-3 right-3 bg-navy/90 text-white text-[11px] font-medium px-2.5 py-1 rounded-lg opacity-90 group-hover:opacity-100 flex items-center gap-1">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"/></svg>
+                            Zvětšit detail
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-orange-brand">Plakát A4 + Sítě 1:1</span>
+                                <span class="text-xs font-medium text-slate-400">Bistro Pod Věží</span>
+                            </div>
+                            <h3 class="font-heading font-bold text-xl text-navy mb-2">3. Plakát na víkendovou akci</h3>
+                            <p class="text-sm text-slate-600 leading-relaxed">
+                                Výrazný plakát na dveře nebo stojánek doplněný o formát připravený rovnou ke sdílení na Facebook a Instagram z jednoho zadání.
+                            </p>
+                        </div>
+                        <button onclick="openPreview('plakat')" class="mt-5 w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-navy bg-cream hover:bg-slate-200/70 transition-colors">
+                            Prohlédnout celý plakát
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== BALÍČKY A ORIENTAČNÍ CENY ======================== -->
+    <section id="balicky" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-orange-brand">Ceník služeb</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy mt-2">
+                    Jednoduché balíčky bez skrytých poplatků
+                </h2>
+                <p class="text-slate-600 mt-3 text-base">
+                    Ceny jsou orientační a vždy je potvrdím předem podle rozsahu vašich podkladů.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- BALÍČEK 1 -->
+                <div class="bg-cream rounded-2xl p-7 sm:p-8 border border-slate-200/90 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-white text-xs font-bold text-navy border border-slate-200 mb-4">
+                            Pro nový start lístku
+                        </span>
+                        <h3 class="font-heading font-bold text-xl text-navy">Jednorázová úprava / Redesign</h3>
+                        <div class="mt-4 mb-6 pb-6 border-b border-slate-200">
+                            <span class="font-heading font-extrabold text-3xl text-navy">2 000 – 4 000 Kč</span>
+                            <span class="block text-xs text-slate-500 mt-1">jednorázově podle rozsahu stran</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-orange-brand flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <span>Úprava stávajícího jídelního nebo nápojového lístku (A4 / A5)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-orange-brand flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <span>Sjednocení sazby, kontrola textů, cen, gramáží a alergenů</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-orange-brand flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <span>Tiskové PDF připravené k okamžitému tisku i u vás v provozu</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-4">
+                        <button onclick="selectPackage('Jednorázová úprava / Redesign (2 000 – 4 000 Kč)')" class="w-full py-3.5 px-5 rounded-xl text-sm font-semibold text-navy bg-white hover:bg-navy hover:text-white border border-slate-300 transition-colors">
+                            Poptat úpravu lístku
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BALÍČEK 2 -->
+                <div class="bg-cream rounded-2xl p-7 sm:p-8 border border-slate-200/90 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-white text-xs font-bold text-navy border border-slate-200 mb-4">
+                            Sezónní podpora
+                        </span>
+                        <h3 class="font-heading font-bold text-xl text-navy">Poukazy a akce</h3>
+                        <div class="mt-4 mb-6 pb-6 border-b border-slate-200">
+                            <span class="font-heading font-extrabold text-3xl text-navy">1 500 – 2 500 Kč</span>
+                            <span class="block text-xs text-slate-500 mt-1">za balíček poukazů nebo promo akce</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-orange-brand flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <span>Návrh dárkového poukazu (formát DL) v různých hodnotách</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-orange-brand flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <span>Nebo plakát na víkendovou / sezónní akci + grafika na FB a IG</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-orange-brand flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <span>Tiskové podklady i obrázky připravené pro sdílení online</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-4">
+                        <button onclick="selectPackage('Poukazy a akce (1 500 – 2 500 Kč)')" class="w-full py-3.5 px-5 rounded-xl text-sm font-semibold text-navy bg-white hover:bg-navy hover:text-white border border-slate-300 transition-colors">
+                            Poptat poukaz nebo akci
+                        </button>
+                    </div>
+                </div>
+
+                <!-- BALÍČEK 3 (ZVÝRAZNĚNÝ) -->
+                <div class="bg-navy text-white rounded-2xl p-7 sm:p-8 border-2 border-orange-brand shadow-paper-hover flex flex-col justify-between relative">
+                    <div class="absolute -top-3.5 right-6 bg-orange-brand text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                        Nejoblíbenější
+                    </div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-white/10 text-xs font-bold text-gold-brand mb-4">
+                            Pravidelný servis
+                        </span>
+                        <h3 class="font-heading font-bold text-xl text-white">Měsíční správa „Bez starostí“</h3>
+                        <div class="mt-4 mb-6 pb-6 border-b border-white/15">
+                            <span class="font-heading font-extrabold text-3xl text-white">2 000 – 3 500 Kč</span>
+                            <span class="block text-xs text-slate-300 mt-1">měsíčně • bez dlouhodobých závazků</span>
+                        </div>
+                        <ul class="space-y-3.5 text-sm text-slate-200">
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-gold-brand flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <span>Pravidelná příprava víkendového menu (až 4× měsíčně)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-gold-brand flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <span>Průběžné úpravy cen a položek v nápojovém lístku</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-gold-brand flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                <span>Až 2 plakáty / grafiky na akce nebo sociální sítě měsíčně</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-8 pt-4">
+                        <button onclick="selectPackage('Měsíční správa „Bez starostí“ (2 000 – 3 500 Kč / měsíc)')" class="w-full py-3.5 px-5 rounded-xl text-sm font-semibold text-white bg-orange-brand hover:bg-orange-hover shadow-md transition-colors">
+                            Domluvit měsíční spolupráci
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== JAK TO FUNGUJE (3 KROKY) ======================== -->
+    <section id="jak-to-funguje" class="py-16 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl mx-auto text-center mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-orange-brand">Jednoduchý postup</span>
+                <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy mt-2">
+                    Od podkladů k hotovému lístku ve 3 krocích
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 relative">
+                    <div class="w-10 h-10 rounded-full bg-orange-brand text-white font-heading font-extrabold text-lg flex items-center justify-center mb-5">1</div>
+                    <h3 class="font-heading font-bold text-lg text-navy mb-2">Pošlete podklady</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Stačí fotka starého lístku z mobilu, krátká zpráva s novými cenami, seznam jídel nebo zadání víkendové akce.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 relative">
+                    <div class="w-10 h-10 rounded-full bg-orange-brand text-white font-heading font-extrabold text-lg flex items-center justify-center mb-5">2</div>
+                    <h3 class="font-heading font-bold text-lg text-navy mb-2">Připravím návrh</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Texty srovnám do čisté struktury, zkontroluji pravopis i ceny, vysázím přehledný layout a pošlu vám náhled ke kontrole.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-7 border border-slate-200/80 relative">
+                    <div class="w-10 h-10 rounded-full bg-orange-brand text-white font-heading font-extrabold text-lg flex items-center justify-center mb-5">3</div>
+                    <h3 class="font-heading font-bold text-lg text-navy mb-2">Vytisknete a používáte</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Po odsouhlasení dostanete finální tiskové PDF připravené k tisku (a případně i hotové obrázky na Facebook a Instagram).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== KONTAKT A POPTÁVKOVÝ FORMULÁŘ ======================== -->
+    <section id="kontakt" class="py-16 sm:py-24 bg-navy text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Levý sloupec: Přímý kontakt -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-brand">Kontakt</span>
+                    <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight">
+                        Potřebujete rychle upravit menu, poukazy nebo plakát na akci?
+                    </h2>
+                    <p class="text-slate-300 text-base leading-relaxed">
+                        Napište nebo zavolejte. Rád se podívám na vaše aktuální podklady a navrhnu nejlepší řešení pro váš provoz – klidně začneme jedním zkušebním návrhem.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <a href="tel:+420777000000" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-orange-brand/20 text-orange-brand flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Telefon / WhatsApp</div>
+                                <div class="font-heading font-bold text-base text-white">+420 777 000 000</div>
+                            </div>
+                        </a>
+
+                        <a href="mailto:info@gastrotisk.cz" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-gold-brand/20 text-gold-brand flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">E-mail pro podklady</div>
+                                <div class="font-heading font-bold text-base text-white">info@gastrotisk.cz</div>
+                            </div>
+                        </a>
+
+                        <a href="https://instagram.com/gastrotisk" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-white/10 text-white flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="2"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" stroke-width="2"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke-width="2"/></svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400">Instagram portfolio</div>
+                                <div class="font-heading font-bold text-base text-white">@gastrotisk</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="pt-2 text-sm text-slate-400">
+                        <strong class="text-white">Působnost:</strong> Osobně v regionu + rychle online pro podniky po celé ČR.
+                    </div>
+                </div>
+
+                <!-- Pravý sloupec: Formulář s potvrzením v prohlížeči -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-2xl p-6 sm:p-10 text-navy shadow-paper">
+                        <h3 class="font-heading font-bold text-2xl text-navy mb-2">Nezávazná poptávka</h3>
+                        <p class="text-sm text-slate-500 mb-6">Vyplňte pár základních údajů a ozvu se vám co nejdříve s návrhem postupu.</p>
+
+                        <form id="inquiry-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="business-name" class="block text-sm font-semibold text-navy mb-1.5">Jméno / Název podniku *</label>
+                                    <input type="text" id="business-name" name="businessName" required placeholder="Např. Hospoda U Lípy / Jan Novák"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-navy text-sm focus:outline-none focus:ring-2 focus:ring-orange-brand/30 focus:border-orange-brand transition-all">
+                                </div>
+                                <div>
+                                    <label for="contact-info" class="block text-sm font-semibold text-navy mb-1.5">Telefon nebo e-mail *</label>
+                                    <input type="text" id="contact-info" name="contactInfo" required placeholder="+420 777 000 000 / vas@email.cz"
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-navy text-sm focus:outline-none focus:ring-2 focus:ring-orange-brand/30 focus:border-orange-brand transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="package-select" class="block text-sm font-semibold text-navy mb-1.5">O jaký balíček máte zájem?</label>
+                                <select id="package-select" name="package"
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-navy text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-brand/30 focus:border-orange-brand transition-all">
+                                    <option value="Jednorázová úprava / Redesign (2 000 – 4 000 Kč)">Jednorázová úprava / Redesign (2 000 – 4 000 Kč)</option>
+                                    <option value="Poukazy a akce (1 500 – 2 500 Kč)">Poukazy a akce (1 500 – 2 500 Kč)</option>
+                                    <option value="Měsíční správa „Bez starostí“ (2 000 – 3 500 Kč / měsíc)" selected>Měsíční správa „Bez starostí“ (2 000 – 3 500 Kč / měsíc)</option>
+                                    <option value="Zkušební návrh na míru / Jiný požadavek">Zkušební návrh na míru / Jiný požadavek</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-semibold text-navy mb-1.5">Zpráva / popis podkladů *</label>
+                                <textarea id="message" name="message" rows="4" required placeholder="Napište, co potřebujete připravit (např. úprava nápojového lístku, vánoční poukazy, plakát na víkendovou akci)..."
+                                    class="w-full px-4 py-3 rounded-xl border border-slate-300 text-navy text-sm focus:outline-none focus:ring-2 focus:ring-orange-brand/30 focus:border-orange-brand transition-all"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                                <button type="submit" class="flex-1 py-4 px-6 rounded-xl text-base font-semibold text-white bg-orange-brand hover:bg-orange-hover shadow-md transition-all duration-200 hover:-translate-y-0.5">
+                                    Odeslat nezávaznou poptávku
+                                </button>
+                                <button type="button" onclick="openMailto()" class="py-4 px-5 rounded-xl text-sm font-semibold text-navy bg-cream hover:bg-slate-200/70 border border-slate-200 transition-colors" title="Otevřít předvyplněný e-mail ve vašem poštovním klientovi">
+                                    Otevřít v e-mailu
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Potvrzovací zpráva v prohlížeči -->
+                        <div id="form-success" class="hidden mt-6 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950">
+                            <div class="flex items-start gap-3.5">
+                                <svg class="w-6 h-6 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <div class="flex-1">
+                                    <h4 class="font-heading font-bold text-lg text-emerald-900">Děkuji! Poptávka byla přijata.</h4>
+                                    <p class="text-sm text-emerald-800 mt-1.5 leading-relaxed" id="form-success-details"></p>
+                                    <div class="mt-4 pt-4 border-t border-emerald-200/80 flex flex-wrap items-center gap-3">
+                                        <button type="button" onclick="resetInquiryForm()" class="px-4 py-2 rounded-xl text-xs font-semibold text-emerald-900 bg-white hover:bg-emerald-100/70 border border-emerald-300 transition-colors">
+                                            Odeslat další zprávu
+                                        </button>
+                                        <button type="button" onclick="openMailto()" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-navy hover:bg-navy-light transition-colors">
+                                            Poslat i přímo e-mailem
+                                        </button>
+                                        <a href="tel:+420777000000" class="text-xs font-semibold text-emerald-900 underline hover:text-emerald-700">
+                                            Nebo zavolat: +420 777 000 000
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================== PATIČKA ======================== -->
+    <footer class="bg-white border-t border-slate-200/80 py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 flex-shrink-0">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                        <path d="M32 10C19.8497 10 10 19.402 10 31H54C54 19.402 44.1503 10 32 10Z" fill="#1B263B"/>
+                        <circle cx="32" cy="7.5" r="3" fill="#1B263B"/>
+                        <path d="M6 34.5H58C58 36.5 56 38 53 38H11C8 38 6 36.5 6 34.5Z" fill="#1B263B"/>
+                        <path d="M22 41L46 37L55 48L31 53L22 41Z" fill="#F5A623" stroke="#1B263B" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M19 45L43 41L52 52L28 57L19 45Z" fill="#FFFFFF" stroke="#1B263B" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M28 49.5L40 47" stroke="#E65F2B" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="font-heading font-extrabold text-lg text-navy">Gastro<span class="text-orange-brand">Tisk</span></span>
+                <span class="text-slate-300">•</span>
+                <span class="text-sm text-slate-500">© 2026 GastroTisk – Tisk a grafika pro gastro provozy</span>
+            </div>
+            <div class="flex items-center gap-6 text-sm font-medium text-slate-500">
+                <a href="#ukazky" class="hover:text-navy transition-colors">Ukázky</a>
+                <a href="#balicky" class="hover:text-navy transition-colors">Ceník</a>
+                <a href="#kontakt" class="hover:text-navy transition-colors">Kontakt</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================== MODÁLNÍ OKNO PRO ZVĚTŠENÍ UKÁZEK ======================== -->
+    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy/75 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 my-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-cream">
+                <div>
+                    <span id="modal-tag" class="text-[11px] font-bold uppercase tracking-wider text-orange-brand">Ukázka</span>
+                    <h3 id="modal-title" class="font-heading font-bold text-lg text-navy">Název ukázky</h3>
+                </div>
+                <button onclick="closePreview()" class="p-2 rounded-xl text-slate-500 hover:text-navy hover:bg-slate-200/70 transition-colors" aria-label="Zavřít náhled">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div id="modal-body" class="p-6 sm:p-8 bg-slate-100/70 max-h-[75vh] overflow-y-auto">
+                <!-- Dynamický obsah ukázky -->
+            </div>
+            <div class="px-6 py-4 bg-white border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <span class="text-xs text-slate-500">Podobný výstup připravím v barvách i s logem vašeho podniku.</span>
+                <div class="flex items-center gap-2.5 w-full sm:w-auto">
+                    <button onclick="closePreview()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm font-semibold text-navy bg-cream hover:bg-slate-200/70 transition-colors">Zavřít</button>
+                    <a href="#kontakt" onclick="closePreview()" class="flex-1 sm:flex-none text-center px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-orange-brand hover:bg-orange-hover transition-colors">Chci podobný návrh</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======================== JAVASCRIPT INTERAKTIVITA ======================== -->
+    <script>
+        // 1. Mobilní menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Předvyplnění balíčku z ceníku a plynulý přesun na formulář
+        function selectPackage(packageName) {
+            const selectEl = document.getElementById('package-select');
+            const contactSection = document.getElementById('kontakt');
+            const formEl = document.getElementById('inquiry-form');
+            const successBox = document.getElementById('form-success');
+
+            if (formEl.classList.contains('hidden')) {
+                formEl.classList.remove('hidden');
+                successBox.classList.add('hidden');
+            }
+            
+            for (let i = 0; i < selectEl.options.length; i++) {
+                if (selectEl.options[i].value === packageName) {
+                    selectEl.selectedIndex = i;
+                    break;
+                }
+            }
+            
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                document.getElementById('business-name').focus();
+            }, 500);
+        }
+
+        // 3. Modální okno pro detailní náhled ukázek
+        const previewModal = document.getElementById('preview-modal');
+        const modalTag = document.getElementById('modal-tag');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        const previewTemplates = {
+            listek: {
+                tag: 'Ukázka 1 • Formát A4 (tiskové PDF)',
+                title: 'Nápojový lístek – Hospoda U Lípy',
+                html: `
+                    <div class="bg-white rounded-xl p-6 sm:p-8 border border-slate-200 shadow-paper max-w-lg mx-auto">
+                        <div class="border border-navy/25 rounded-lg p-5 sm:p-6">
+                            <div class="text-center border-b border-slate-200 pb-4 mb-5">
+                                <div class="text-xs font-bold tracking-[0.2em] text-slate-400 uppercase">Hospoda U Lípy</div>
+                                <h4 class="font-heading font-extrabold text-2xl text-navy mt-1">NÁPOJOVÝ LÍSTEK</h4>
+                            </div>
+                            <div class="space-y-5 text-sm">
+                                <div>
+                                    <h5 class="font-heading font-bold text-xs uppercase tracking-wider text-orange-brand mb-2">Čepované pivo</h5>
+                                    <div class="space-y-1.5 text-navy">
+                                        <div class="flex justify-between border-b border-dotted border-slate-200 pb-1"><span>Světlý ležák 11° (0,5 l / 0,3 l)</span><span class="font-bold">48 Kč / 34 Kč</span></div>
+                                        <div class="flex justify-between border-b border-dotted border-slate-200 pb-1"><span>Světlý ležák 12° (0,5 l / 0,3 l)</span><span class="font-bold">54 Kč / 38 Kč</span></div>
+                                        <div class="flex justify-between border-b border-dotted border-slate-200 pb-1"><span>Polotmavý speciál 13° (0,5 l / 0,3 l)</span><span class="font-bold">58 Kč / 40 Kč</span></div>
+                                        <div class="flex justify-between"><span>Nealkoholické pivo čepované (0,5 l / 0,3 l)</span><span class="font-bold">44 Kč / 32 Kč</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h5 class="font-heading font-bold text-xs uppercase tracking-wider text-orange-brand mb-2">Nealkoholické nápoje</h5>
+                                    <div class="space-y-1.5 text-navy">
+                                        <div class="flex justify-between border-b border-dotted border-slate-200 pb-1"><span>Domácí limonáda dle denní nabídky (0,5 l)</span><span class="font-bold">65 Kč</span></div>
+                                        <div class="flex justify-between border-b border-dotted border-slate-200 pb-1"><span>Kofola čepovaná (0,5 l / 0,3 l)</span><span class="font-bold">45 Kč / 30 Kč</span></div>
+                                        <div class="flex justify-between"><span>Mattoni perlivá / jemně perlivá / neperlivá (0,33 l)</span><span class="font-bold">38 Kč</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h5 class="font-heading font-bold text-xs uppercase tracking-wider text-orange-brand mb-2">Destiláty & likéry (0,04 l)</h5>
+                                    <div class="space-y-1.5 text-navy">
+                                        <div class="flex justify-between border-b border-dotted border-slate-200 pb-1"><span>Slivovice 45 % / Hruškovice 42 %</span><span class="font-bold">65 Kč</span></div>
+                                        <div class="flex justify-between border-b border-dotted border-slate-200 pb-1"><span>Božkov Tuzemský 37,5 %</span><span class="font-bold">45 Kč</span></div>
+                                        <div class="flex justify-between"><span>Jägermeister 35 %</span><span class="font-bold">69 Kč</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-6 pt-3 border-t border-slate-200 text-center text-[11px] text-slate-400">
+                                Ceny jsou uvedeny včetně DPH. Seznam alergenů k nahlédnutí u obsluhy.
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            poukaz: {
+                tag: 'Ukázka 2 • Formát DL (210 × 99 mm)',
+                title: 'Dárkový poukaz – Restaurace & Bistro Na Rohu',
+                html: `
+                    <div class="bg-cream-card rounded-xl p-6 sm:p-8 border border-slate-300 shadow-paper max-w-xl mx-auto">
+                        <div class="border-4 border-double border-navy/30 rounded-lg p-6 flex flex-col sm:flex-row items-center gap-6">
+                            <div class="w-28 h-28 rounded-full border-2 border-navy flex flex-col items-center justify-center flex-shrink-0 text-center p-2 bg-white">
+                                <span class="text-[8px] font-extrabold tracking-widest uppercase text-navy">Restaurace</span>
+                                <span class="text-2xl my-1">🍽️</span>
+                                <span class="text-[8px] font-extrabold tracking-widest uppercase text-orange-brand">Na Rohu</span>
+                            </div>
+                            <div class="flex-1 text-center sm:text-left">
+                                <h4 class="font-heading font-extrabold text-2xl text-navy tracking-tight">DÁRKOVÝ POUKAZ</h4>
+                                <div class="font-heading font-extrabold text-lg text-orange-brand mt-0.5">V HODNOTĚ 1 000 KČ</div>
+                                <p class="text-xs text-slate-600 mt-3 leading-relaxed">
+                                    Užijte si příjemné posezení, poctivé jídlo a dobře načepované pivo v Restauraci & Bistru Na Rohu. Poukaz lze uplatnit na veškerou konzumaci jídla i nápojů.
+                                </p>
+                                <div class="mt-4 pt-3 border-t border-slate-200 grid grid-cols-2 gap-3 text-xs text-navy font-medium">
+                                    <div>Číslo poukazu: <span class="inline-block border-b border-navy/50 w-20"></span></div>
+                                    <div>Platnost do: <span class="inline-block border-b border-navy/50 w-20"></span></div>
+                                </div>
+                                <div class="mt-3 text-[11px] text-slate-400">
+                                    Restaurace Na Rohu • Náměstí 14 • Rezervace: +420 777 000 000
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            plakat: {
+                tag: 'Ukázka 3 • Plakát A4 na dveře + čtverec 1:1 na sítě',
+                title: 'Víkendové burger speciály – Bistro Pod Věží',
+                html: `
+                    <div class="bg-white rounded-xl p-6 sm:p-8 border border-slate-200 shadow-paper max-w-md mx-auto text-center">
+                        <span class="inline-block border border-navy/30 px-3 py-1 rounded text-[11px] font-bold uppercase tracking-widest text-navy">
+                            Bistro & Hospoda Pod Věží
+                        </span>
+                        <h4 class="font-heading font-extrabold text-3xl text-navy leading-none mt-4">
+                            VÍKENDOVÉ<br>BURGER SPECIÁLY
+                        </h4>
+                        <div class="bg-orange-brand text-white font-heading font-bold text-xs tracking-wider py-2 px-4 rounded-lg mt-4">
+                            PÁTEK 20. – NEDĚLE 22. BŘEZNA
+                        </div>
+                        <p class="text-xs text-slate-600 mt-4 leading-relaxed">
+                            Celý víkend grilujeme poctivé hovězí burgery z čerstvého masa v máslové briošce.
+                        </p>
+                        <div class="mt-5 text-left space-y-3 border-y border-slate-200 py-4 text-xs">
+                            <div>
+                                <div class="flex justify-between font-bold text-navy"><span>• KLASIK CHEDDAR</span><span>245 Kč</span></div>
+                                <p class="text-slate-500 text-[11px]">Vyzrálý chuck roll, čedar, slanina, nakládaná okurka, domácí majonéza</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-bold text-navy"><span>• JALAPEÑO & SLANINA</span><span>255 Kč</span></div>
+                                <p class="text-slate-500 text-[11px]">Dvojitý čedar, křupavá slanina, jalapeños, chipotle omáčka</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between font-bold text-navy"><span>• HERMELÍN NA GRILU</span><span>225 Kč</span></div>
+                                <p class="text-slate-500 text-[11px]">Brusinkový dip, rukola, karamelizovaná cibulka</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 text-xs font-semibold text-navy">
+                            Ke každému burgeru porce křupavých hranolek v ceně!<br>
+                            <span class="text-orange-brand">Na čepu: speciální nefiltrovaný ležák 12°</span>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+                            Rezervace stolů: +420 777 000 000 • Otevřeno od 11:00
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function openPreview(type) {
+            const item = previewTemplates[type];
+            if (!item) return;
+            modalTag.textContent = item.tag;
+            modalTitle.textContent = item.title;
+            modalBody.innerHTML = item.html;
+            previewModal.classList.remove('hidden');
+            previewModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePreview() {
+            previewModal.classList.add('hidden');
+            previewModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        previewModal.addEventListener('click', (e) => {
+            if (e.target === previewModal) {
+                closePreview();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !previewModal.classList.contains('hidden')) {
+                closePreview();
+            }
+        });
+
+        // 4. Odeslání formuláře s okamžitým potvrzením v prohlížeči (bez externího klíče)
+        const inquiryForm = document.getElementById('inquiry-form');
+        const successBox = document.getElementById('form-success');
+        const successDetails = document.getElementById('form-success-details');
+        let lastSubmittedInquiry = null;
+
+        inquiryForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const businessName = document.getElementById('business-name').value.trim();
+            const contactInfo = document.getElementById('contact-info').value.trim();
+            const selectedPkg = document.getElementById('package-select').value;
+            const messageText = document.getElementById('message').value.trim();
+
+            if (!businessName || !contactInfo || !messageText) {
+                return;
+            }
+
+            lastSubmittedInquiry = {
+                businessName,
+                contactInfo,
+                selectedPkg,
+                messageText
+            };
+
+            successDetails.innerHTML = `
+                Shrnutí pro podnik / jméno: <strong>${escapeHtml(businessName)}</strong><br>
+                Vybraný balíček: <strong>${escapeHtml(selectedPkg)}</strong><br>
+                Kontakt pro odpověď: <strong>${escapeHtml(contactInfo)}</strong>
+            `;
+
+            inquiryForm.classList.add('hidden');
+            successBox.classList.remove('hidden');
+            successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+
+        function resetInquiryForm() {
+            inquiryForm.reset();
+            lastSubmittedInquiry = null;
+            successBox.classList.add('hidden');
+            inquiryForm.classList.remove('hidden');
+            document.getElementById('business-name').focus();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function openMailto() {
+            const businessName = (lastSubmittedInquiry && lastSubmittedInquiry.businessName) || document.getElementById('business-name').value.trim() || 'Neuvedeno';
+            const contactInfo = (lastSubmittedInquiry && lastSubmittedInquiry.contactInfo) || document.getElementById('contact-info').value.trim() || 'Neuvedeno';
+            const selectedPkg = (lastSubmittedInquiry && lastSubmittedInquiry.selectedPkg) || document.getElementById('package-select').value;
+            const message = (lastSubmittedInquiry && lastSubmittedInquiry.messageText) || document.getElementById('message').value.trim() || 'Dobrý den, měl/a bych zájem o nezávazný návrh.';
+
+            const subject = encodeURIComponent(`Poptávka GastroTisk – ${businessName}`);
+            const body = encodeURIComponent(
+                `Dobrý den,\n\nmám zájem o spolupráci s GastroTisk:\n\n` +
+                `Podnik / Jméno: ${businessName}\n` +
+                `Kontakt: ${contactInfo}\n` +
+                `Balíček: ${selectedPkg}\n\n` +
+                `Požadavek:\n${message}\n`
+            );
+
+            window.location.href = `mailto:info@gastrotisk.cz?subject=${subject}&body=${body}`;
+        }
+    </script>
+</body>
+</html>
